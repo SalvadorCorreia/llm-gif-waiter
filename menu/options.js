@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       selectedGifs: [curatedGifs[0]],
       customGifUrl: "",
-      disabledProviders: [],
       useProviderLayouts: false,
       darkMode: false,
       lockGifSize: true,
@@ -82,25 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
       lockSizeToggle.checked = data.lockGifSize;
       darkModeToggle.checked = data.darkMode;
       if (data.darkMode) document.body.classList.add("dark-mode");
-
-      const manifest = extAPI.runtime.getManifest();
-      const scripts = manifest.content_scripts[0].js;
-      const providerScripts = scripts.filter((src) =>
-        src.includes("/providers/"),
-      );
-
-      let loadedCount = 0;
-      providerScripts.forEach((src) => {
-        const script = document.createElement("script");
-        script.src = extAPI.runtime.getURL(src);
-        script.onload = () => {
-          loadedCount++;
-          if (loadedCount === providerScripts.length) {
-            renderProviders(data.disabledProviders);
-          }
-        };
-        document.body.appendChild(script);
-      });
     },
   );
 
@@ -222,41 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  function renderProviders(disabledProviders) {
-    if (window.LLMRegistry && window.LLMRegistry.providers) {
-      window.LLMRegistry.providers.forEach((provider) => {
-        const label = document.createElement("label");
-        label.className = "toggle-row";
-
-        const span = document.createElement("span");
-        span.textContent = provider.name;
-
-        const input = document.createElement("input");
-        input.type = "checkbox";
-        input.className = "provider-toggle";
-        input.value = provider.name;
-        input.checked = !disabledProviders.includes(provider.name);
-
-        input.addEventListener("change", () => {
-          extAPI.storage.local.get({ disabledProviders: [] }, (currentData) => {
-            let disabled = currentData.disabledProviders;
-
-            if (input.checked) {
-              disabled = disabled.filter((p) => p !== input.value);
-            } else {
-              if (!disabled.includes(input.value)) {
-                disabled.push(input.value);
-              }
-            }
-
-            extAPI.storage.local.set({ disabledProviders: disabled });
-          });
-        });
-
-        label.appendChild(span);
-        label.appendChild(input);
-        providerList.appendChild(label);
-      });
-    }
-  }
+  window.LLMProviderList.render(providerList).catch((e) =>
+    console.error("Rendering the provider list failed:", e),
+  );
 });

@@ -24,16 +24,17 @@
   "content_scripts": [
     {
       "matches": [
-        "*://aistudio.google.com/*",
-        "*://chat.deepseek.com/*",
         "*://chatgpt.com/*",
         "*://claude.ai/*",
-        "*://copilot.microsoft.com/*",
+        "*://chat.deepseek.com/*",
         "*://duck.ai/*",
+        "*://notebook.google.com/notebook/*",
         "*://gemini.google.com/*",
+        "*://aistudio.google.com/*",
         "*://grok.com/*",
         "*://*.meta.ai/*",
-        "*://notebook.google.com/notebook/*",
+        "*://copilot.microsoft.com/*",
+        "*://copilot.com/*",
         "*://www.perplexity.ai/*",
         "*://poe.com/*"
       ],
@@ -41,6 +42,7 @@
       "js": [
         "core/src/registry.js",
         "core/src/settings.js",
+        "core/src/detect.js",
         "core/src/providers/chatgpt.js",
         "core/src/providers/claude.js",
         "core/src/providers/deepseek.js",
