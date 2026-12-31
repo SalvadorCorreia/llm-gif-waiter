@@ -35,8 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let activePool = [];
   let isRandomizeOn = false;
 
-  extAPI.storage.local.get(
-    {
+  extAPI.storage.local
+    .get({
       selectedGifs: [curatedGifs[0]],
       customGifUrl: "",
       useProviderLayouts: false,
@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
       lockGifSize: true,
       randomizeGifs: false,
       randomizeInterval: 5,
-    },
-    (data) => {
+    })
+    .then((data) => {
       activePool = data.selectedGifs;
       isRandomizeOn = data.randomizeGifs;
       let customUrl = data.customGifUrl;
@@ -81,8 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lockSizeToggle.checked = data.lockGifSize;
       darkModeToggle.checked = data.darkMode;
       if (data.darkMode) document.body.classList.add("dark-mode");
-    },
-  );
+    });
 
   function handleGifClick(url) {
     if (!url) return;
@@ -99,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       activePool = [url];
     }
 
-    extAPI.storage.local.set({ selectedGifs: activePool }, updateGridUI);
+    extAPI.storage.local.set({ selectedGifs: activePool }).then(updateGridUI);
   }
 
   function updateGridUI() {
@@ -127,13 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
       activePool = [activePool[0]];
     }
 
-    extAPI.storage.local.set(
-      {
+    extAPI.storage.local
+      .set({
         randomizeGifs: isRandomizeOn,
         selectedGifs: activePool,
-      },
-      updateGridUI,
-    );
+      })
+      .then(updateGridUI);
   });
 
   intervalInput.addEventListener("change", (e) => {
@@ -152,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.stopPropagation();
     const val = customUrlInput.value.trim();
     if (val) {
-      extAPI.storage.local.set({ customGifUrl: val }, () => {
+      extAPI.storage.local.set({ customGifUrl: val }).then(() => {
         handleGifClick(val);
         customInputContainer.style.display = "none";
         customSlot.style.backgroundImage = `url(${val})`;
@@ -160,14 +158,16 @@ document.addEventListener("DOMContentLoaded", () => {
         customSlot.style.backgroundPosition = "center";
       });
     } else {
-      extAPI.storage.local.set({ customGifUrl: "" }, () => {
+      extAPI.storage.local.set({ customGifUrl: "" }).then(() => {
         customSlot.style.backgroundImage = "none";
         customPlaceholder.style.display = "flex";
         customInputContainer.style.display = "none";
         if (activePool.includes(val)) {
           activePool = activePool.filter((g) => g !== val);
           if (activePool.length === 0) activePool = [curatedGifs[0]];
-          extAPI.storage.local.set({ selectedGifs: activePool }, updateGridUI);
+          extAPI.storage.local
+            .set({ selectedGifs: activePool })
+            .then(updateGridUI);
         }
       });
     }

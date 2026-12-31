@@ -12,8 +12,8 @@ window.LLMPayload = {
     this.container = targetElement;
     const extAPI = typeof browser !== "undefined" ? browser : chrome;
 
-    extAPI.storage.local.get(
-      {
+    extAPI.storage.local
+      .get({
         selectedGifs: ["https://media.giphy.com/media/sIIhZliB2McAo/giphy.gif"],
         randomizeGifs: false,
         randomizeInterval: 5,
@@ -21,8 +21,8 @@ window.LLMPayload = {
         lockGifSize: true,
         globalLayout: {},
         providerLayouts: {},
-      },
-      (data) => {
+      })
+      .then((data) => {
         if (!this.container) return;
 
         this.wrapper = document.createElement("div");
@@ -80,8 +80,7 @@ window.LLMPayload = {
 
         this.makeDraggable(this.wrapper);
         this.addResizeHandles(this.wrapper, img, data.lockGifSize);
-      },
-    );
+      });
   },
 
   saveConfig: function (wrapper, img) {
@@ -93,9 +92,9 @@ window.LLMPayload = {
       top: wrapper.style.top,
     };
 
-    extAPI.storage.local.get(
-      { useProviderLayouts: false, providerLayouts: {} },
-      (data) => {
+    extAPI.storage.local
+      .get({ useProviderLayouts: false, providerLayouts: {} })
+      .then((data) => {
         if (data.useProviderLayouts) {
           const providerName = window.LLMRegistry
             ? window.LLMRegistry.getActiveProvider().name
@@ -106,8 +105,7 @@ window.LLMPayload = {
         } else {
           extAPI.storage.local.set({ globalLayout: config });
         }
-      },
-    );
+      });
   },
 
   addResizeHandles: function (wrapper, img, isLocked) {
