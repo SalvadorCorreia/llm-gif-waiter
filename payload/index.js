@@ -7,9 +7,14 @@ window.LLMPayload = {
   boundMouseMove: null,
   boundMouseUp: null,
   cycleIntervalId: null,
+  // Incremented by every mount and unmount. Settings load asynchronously, so
+  // a load that finishes after an unmount (or after a newer mount) must not
+  // add a second GIF or start a second cycle timer.
+  mountId: 0,
 
   mount: function (targetElement, theme) {
     this.container = targetElement;
+    const mountId = ++this.mountId;
     const extAPI = typeof browser !== "undefined" ? browser : chrome;
 
     extAPI.storage.local
@@ -23,7 +28,7 @@ window.LLMPayload = {
         providerLayouts: {},
       })
       .then((data) => {
-        if (!this.container) return;
+        if (mountId !== this.mountId || !this.container) return;
 
         this.wrapper = document.createElement("div");
         this.wrapper.className = "llm-nyan-widget";
@@ -207,6 +212,8 @@ window.LLMPayload = {
   },
 
   unmount: function () {
+    this.mountId++;
+
     if (this.cycleIntervalId) {
       clearInterval(this.cycleIntervalId);
       this.cycleIntervalId = null;
