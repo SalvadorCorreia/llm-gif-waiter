@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # Proposes updates of the core submodule, so core fixes and new providers
+  # arrive as pull requests that CI checks (including the manifest sync).
+  # No cooldown: the core is maintained alongside this repository, and its
+  # fixes should arrive as soon as they are released.
+  - package-ecosystem: gitsubmodule # zizmor: ignore[dependabot-cooldown]
+    directory: /
+    schedule:
+      interval: weekly
+
+  # Keeps the SHA-pinned actions current; Dependabot updates the version
+  # comment next to each pin as well.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Let new releases age for a week before adopting them, so a
+    # compromised or broken release is likely caught upstream first.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      dev-dependencies:
+        dependency-type: development
