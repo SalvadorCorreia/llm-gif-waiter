@@ -1,0 +1,27 @@
+{
+  "name": "llm-gif-waiter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Injects GIFs into LLM interfaces while waiting for a response.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync-manifest": "node core/scripts/sync-manifest.mjs",
+    "lint": "eslint .",
+    "lint:extension": "web-ext lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "web-ext build --overwrite-dest",
+    "check": "node core/scripts/sync-manifest.mjs --check && npm run lint && npm run format:check && npm run lint:extension"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "web-ext": "^10.10.0"
+  }
+}
