@@ -65,10 +65,11 @@ Pushing a tag that matches the manifest version (for example `v1.0.0`)
 publishes the packaged extension as a GitHub release. Dependabot proposes core
 updates as pull requests.
 
-`npm audit` currently reports advisories in `web-ext`'s own dependencies. They
-are denial-of-service issues in HTML parsing, reachable only while `web-ext`
-lints this repository's own files, and nothing from them ships in the
-extension. No `web-ext` release fixes them yet.
+`npm audit` currently reports advisories in `web-ext`'s own dependencies:
+mostly denial of service, plus escaping bugs in `css-what` and `minimatch`.
+They are only reachable while `web-ext` processes this repository's own files,
+and none of that code ships in the extension. No `web-ext` release fixes them
+yet; Dependabot will propose the update when one does.
 
 ## License
 
