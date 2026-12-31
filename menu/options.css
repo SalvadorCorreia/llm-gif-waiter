@@ -6,7 +6,9 @@ body {
   justify-content: center;
   padding: 40px 20px;
   color: #333;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 body.dark-mode {
@@ -35,7 +37,8 @@ h1 {
   margin-bottom: 30px;
 }
 
-body.dark-mode h1, body.dark-mode h2 {
+body.dark-mode h1,
+body.dark-mode h2 {
   color: #ececec;
 }
 
@@ -88,7 +91,9 @@ body.dark-mode .settings-section {
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: border-color 0.2s, transform 0.1s;
+  transition:
+    border-color 0.2s,
+    transform 0.1s;
 }
 
 body.dark-mode .grid-item {

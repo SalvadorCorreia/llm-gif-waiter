@@ -1,6 +1,6 @@
 .llm-nyan-widget {
-  --handle-size: 20px; 
-  
+  --handle-size: 20px;
+
   position: fixed;
   top: 50%;
   left: 50%;
@@ -16,9 +16,9 @@
 
 .llm-nyan-widget img {
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   pointer-events: none;
-  display: block; 
+  display: block;
 }
 
 .resize-handle {
@@ -36,30 +36,30 @@
   opacity: 1;
 }
 
-.handle-nw { 
-  top: 10px; 
-  left: 10px; 
+.handle-nw {
+  top: 10px;
+  left: 10px;
   transform: rotate(0deg);
-  cursor: nwse-resize; 
+  cursor: nwse-resize;
 }
 
-.handle-ne { 
-  top: 10px; 
-  right: 10px; 
+.handle-ne {
+  top: 10px;
+  right: 10px;
   transform: rotate(90deg);
-  cursor: nesw-resize; 
+  cursor: nesw-resize;
 }
 
-.handle-se { 
-  bottom: 10px; 
-  right: 10px; 
+.handle-se {
+  bottom: 10px;
+  right: 10px;
   transform: rotate(180deg);
-  cursor: nwse-resize; 
+  cursor: nwse-resize;
 }
 
-.handle-sw { 
-  bottom: 10px; 
-  left: 10px; 
+.handle-sw {
+  bottom: 10px;
+  left: 10px;
   transform: rotate(270deg);
-  cursor: nesw-resize; 
+  cursor: nesw-resize;
 }
