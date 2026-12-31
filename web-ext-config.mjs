@@ -6,6 +6,8 @@ export default {
     "package-lock.json",
     "eslint.config.js",
     "web-ext-config.mjs",
+    "vitest.config.js",
+    "test",
     "README.md",
     "CONTRIBUTING.md",
     "node_modules",
