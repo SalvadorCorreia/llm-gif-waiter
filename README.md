@@ -52,8 +52,6 @@ npm run build    # package the extension into web-ext-artifacts/
   the settings page.
 - Never edit the core's `content_scripts` entry in `manifest.json` by hand.
   After updating `core/`, run `npm run sync-manifest`.
-- Use promise-based extension APIs, not callbacks: Firefox's `browser.*`
-  namespace does not accept callbacks.
 
 Detection problems on a site (the GIF not appearing, or not going away)
 belong to the core engine: please report them in
