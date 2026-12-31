@@ -12,7 +12,9 @@ window.LLMPayload = {
   // add a second GIF or start a second cycle timer.
   mountId: 0,
 
-  mount: function (targetElement, theme) {
+  // The core also passes the site's theme colours; this payload does not
+  // use them.
+  mount: function (targetElement, _theme) {
     this.container = targetElement;
     const mountId = ++this.mountId;
     const extAPI = typeof browser !== "undefined" ? browser : chrome;
@@ -57,13 +59,9 @@ window.LLMPayload = {
         const providerName = window.LLMRegistry
           ? window.LLMRegistry.getActiveProvider().name
           : "Unknown";
-        let savedConfig = {};
-
-        if (data.useProviderLayouts) {
-          savedConfig = data.providerLayouts[providerName] || {};
-        } else {
-          savedConfig = data.globalLayout || {};
-        }
+        const savedConfig = data.useProviderLayouts
+          ? data.providerLayouts[providerName] || {}
+          : data.globalLayout || {};
 
         img.style.width = savedConfig.width || "300px";
 

@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  customSlot.addEventListener("click", (e) => {
+  customSlot.addEventListener("click", () => {
     if (
       customPlaceholder.style.display === "none" &&
       customInputContainer.style.display === "none"
