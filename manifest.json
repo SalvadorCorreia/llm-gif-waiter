@@ -3,6 +3,18 @@
   "name": "llm-gif-waiter",
   "version": "1.0.0",
   "description": "Injects GIFs into LLM interfaces while waiting for a response.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "llm-gif-waiter@salvadorcorreia",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
   "icons": {
     "16": "icons/base_icon.png",
     "48": "icons/base_icon.png",
