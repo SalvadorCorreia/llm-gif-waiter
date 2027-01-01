@@ -7,13 +7,20 @@ window.LLMPayload = {
   boundMouseMove: null,
   boundMouseUp: null,
   cycleIntervalId: null,
+  // Incremented by every mount and unmount. Settings load asynchronously, so
+  // a load that finishes after an unmount (or after a newer mount) must not
+  // add a second GIF or start a second cycle timer.
+  mountId: 0,
 
-  mount: function (targetElement, theme) {
+  // The core also passes the site's theme colours; this payload does not
+  // use them.
+  mount: function (targetElement, _theme) {
     this.container = targetElement;
+    const mountId = ++this.mountId;
     const extAPI = typeof browser !== "undefined" ? browser : chrome;
 
-    extAPI.storage.local.get(
-      {
+    extAPI.storage.local
+      .get({
         selectedGifs: ["https://media.giphy.com/media/sIIhZliB2McAo/giphy.gif"],
         randomizeGifs: false,
         randomizeInterval: 5,
@@ -21,9 +28,9 @@ window.LLMPayload = {
         lockGifSize: true,
         globalLayout: {},
         providerLayouts: {},
-      },
-      (data) => {
-        if (!this.container) return;
+      })
+      .then((data) => {
+        if (mountId !== this.mountId || !this.container) return;
 
         this.wrapper = document.createElement("div");
         this.wrapper.className = "llm-nyan-widget";
@@ -52,13 +59,9 @@ window.LLMPayload = {
         const providerName = window.LLMRegistry
           ? window.LLMRegistry.getActiveProvider().name
           : "Unknown";
-        let savedConfig = {};
-
-        if (data.useProviderLayouts) {
-          savedConfig = data.providerLayouts[providerName] || {};
-        } else {
-          savedConfig = data.globalLayout || {};
-        }
+        const savedConfig = data.useProviderLayouts
+          ? data.providerLayouts[providerName] || {}
+          : data.globalLayout || {};
 
         img.style.width = savedConfig.width || "300px";
 
@@ -80,8 +83,7 @@ window.LLMPayload = {
 
         this.makeDraggable(this.wrapper);
         this.addResizeHandles(this.wrapper, img, data.lockGifSize);
-      },
-    );
+      });
   },
 
   saveConfig: function (wrapper, img) {
@@ -93,9 +95,9 @@ window.LLMPayload = {
       top: wrapper.style.top,
     };
 
-    extAPI.storage.local.get(
-      { useProviderLayouts: false, providerLayouts: {} },
-      (data) => {
+    extAPI.storage.local
+      .get({ useProviderLayouts: false, providerLayouts: {} })
+      .then((data) => {
         if (data.useProviderLayouts) {
           const providerName = window.LLMRegistry
             ? window.LLMRegistry.getActiveProvider().name
@@ -106,8 +108,7 @@ window.LLMPayload = {
         } else {
           extAPI.storage.local.set({ globalLayout: config });
         }
-      },
-    );
+      });
   },
 
   addResizeHandles: function (wrapper, img, isLocked) {
@@ -209,6 +210,8 @@ window.LLMPayload = {
   },
 
   unmount: function () {
+    this.mountId++;
+
     if (this.cycleIntervalId) {
       clearInterval(this.cycleIntervalId);
       this.cycleIntervalId = null;

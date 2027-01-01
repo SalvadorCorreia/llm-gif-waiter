@@ -35,18 +35,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let activePool = [];
   let isRandomizeOn = false;
 
-  extAPI.storage.local.get(
-    {
+  extAPI.storage.local
+    .get({
       selectedGifs: [curatedGifs[0]],
       customGifUrl: "",
-      disabledProviders: [],
       useProviderLayouts: false,
       darkMode: false,
       lockGifSize: true,
       randomizeGifs: false,
       randomizeInterval: 5,
-    },
-    (data) => {
+    })
+    .then((data) => {
       activePool = data.selectedGifs;
       isRandomizeOn = data.randomizeGifs;
       let customUrl = data.customGifUrl;
@@ -82,27 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lockSizeToggle.checked = data.lockGifSize;
       darkModeToggle.checked = data.darkMode;
       if (data.darkMode) document.body.classList.add("dark-mode");
-
-      const manifest = extAPI.runtime.getManifest();
-      const scripts = manifest.content_scripts[0].js;
-      const providerScripts = scripts.filter((src) =>
-        src.includes("/providers/"),
-      );
-
-      let loadedCount = 0;
-      providerScripts.forEach((src) => {
-        const script = document.createElement("script");
-        script.src = extAPI.runtime.getURL(src);
-        script.onload = () => {
-          loadedCount++;
-          if (loadedCount === providerScripts.length) {
-            renderProviders(data.disabledProviders);
-          }
-        };
-        document.body.appendChild(script);
-      });
-    },
-  );
+    });
 
   function handleGifClick(url) {
     if (!url) return;
@@ -119,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       activePool = [url];
     }
 
-    extAPI.storage.local.set({ selectedGifs: activePool }, updateGridUI);
+    extAPI.storage.local.set({ selectedGifs: activePool }).then(updateGridUI);
   }
 
   function updateGridUI() {
@@ -147,13 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
       activePool = [activePool[0]];
     }
 
-    extAPI.storage.local.set(
-      {
+    extAPI.storage.local
+      .set({
         randomizeGifs: isRandomizeOn,
         selectedGifs: activePool,
-      },
-      updateGridUI,
-    );
+      })
+      .then(updateGridUI);
   });
 
   intervalInput.addEventListener("change", (e) => {
@@ -172,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.stopPropagation();
     const val = customUrlInput.value.trim();
     if (val) {
-      extAPI.storage.local.set({ customGifUrl: val }, () => {
+      extAPI.storage.local.set({ customGifUrl: val }).then(() => {
         handleGifClick(val);
         customInputContainer.style.display = "none";
         customSlot.style.backgroundImage = `url(${val})`;
@@ -180,20 +158,22 @@ document.addEventListener("DOMContentLoaded", () => {
         customSlot.style.backgroundPosition = "center";
       });
     } else {
-      extAPI.storage.local.set({ customGifUrl: "" }, () => {
+      extAPI.storage.local.set({ customGifUrl: "" }).then(() => {
         customSlot.style.backgroundImage = "none";
         customPlaceholder.style.display = "flex";
         customInputContainer.style.display = "none";
         if (activePool.includes(val)) {
           activePool = activePool.filter((g) => g !== val);
           if (activePool.length === 0) activePool = [curatedGifs[0]];
-          extAPI.storage.local.set({ selectedGifs: activePool }, updateGridUI);
+          extAPI.storage.local
+            .set({ selectedGifs: activePool })
+            .then(updateGridUI);
         }
       });
     }
   });
 
-  customSlot.addEventListener("click", (e) => {
+  customSlot.addEventListener("click", () => {
     if (
       customPlaceholder.style.display === "none" &&
       customInputContainer.style.display === "none"
@@ -222,41 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  function renderProviders(disabledProviders) {
-    if (window.LLMRegistry && window.LLMRegistry.providers) {
-      window.LLMRegistry.providers.forEach((provider) => {
-        const label = document.createElement("label");
-        label.className = "toggle-row";
-
-        const span = document.createElement("span");
-        span.textContent = provider.name;
-
-        const input = document.createElement("input");
-        input.type = "checkbox";
-        input.className = "provider-toggle";
-        input.value = provider.name;
-        input.checked = !disabledProviders.includes(provider.name);
-
-        input.addEventListener("change", () => {
-          extAPI.storage.local.get({ disabledProviders: [] }, (currentData) => {
-            let disabled = currentData.disabledProviders;
-
-            if (input.checked) {
-              disabled = disabled.filter((p) => p !== input.value);
-            } else {
-              if (!disabled.includes(input.value)) {
-                disabled.push(input.value);
-              }
-            }
-
-            extAPI.storage.local.set({ disabledProviders: disabled });
-          });
-        });
-
-        label.appendChild(span);
-        label.appendChild(input);
-        providerList.appendChild(label);
-      });
-    }
-  }
+  window.LLMProviderList.render(providerList).catch((e) =>
+    console.error("Rendering the provider list failed:", e),
+  );
 });

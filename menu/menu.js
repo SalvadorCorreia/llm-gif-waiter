@@ -7,13 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-time-btn");
   const openOptionsBtn = document.getElementById("open-options-btn");
 
-  extAPI.storage.local.get(
-    {
+  extAPI.storage.local
+    .get({
       globalEnabled: true,
       totalWaitTimeMs: 0,
       darkMode: false,
-    },
-    (data) => {
+    })
+    .then((data) => {
       const totalSeconds = Math.floor(data.totalWaitTimeMs / 1000);
       const minutes = Math.floor(totalSeconds / 60);
       const seconds = totalSeconds % 60;
@@ -22,8 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       globalToggle.checked = data.globalEnabled;
       darkModeToggle.checked = data.darkMode;
       if (data.darkMode) document.body.classList.add("dark-mode");
-    },
-  );
+    });
 
   globalToggle.addEventListener("change", (e) => {
     extAPI.storage.local.set({ globalEnabled: e.target.checked });
@@ -41,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   resetBtn.addEventListener("click", () => {
-    extAPI.storage.local.set({ totalWaitTimeMs: 0 }, () => {
+    extAPI.storage.local.set({ totalWaitTimeMs: 0 }).then(() => {
       timeDisplay.textContent = "0m 0s";
     });
   });

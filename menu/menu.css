@@ -5,7 +5,9 @@ body {
   padding: 16px;
   color: #333;
   background-color: #fff;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 body.dark-mode {

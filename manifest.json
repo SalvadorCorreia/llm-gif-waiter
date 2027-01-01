@@ -3,10 +3,22 @@
   "name": "llm-gif-waiter",
   "version": "1.0.0",
   "description": "Injects GIFs into LLM interfaces while waiting for a response.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "llm-gif-waiter@salvadorcorreia",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
   "icons": {
-    "16": "icons/base_icon.png",
-    "48": "icons/base_icon.png",
-    "128": "icons/base_icon.png"
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   },
   "permissions": ["storage"],
   "action": {
@@ -24,16 +36,17 @@
   "content_scripts": [
     {
       "matches": [
-        "*://aistudio.google.com/*",
-        "*://chat.deepseek.com/*",
         "*://chatgpt.com/*",
         "*://claude.ai/*",
-        "*://copilot.microsoft.com/*",
+        "*://chat.deepseek.com/*",
         "*://duck.ai/*",
+        "*://notebook.google.com/notebook/*",
         "*://gemini.google.com/*",
+        "*://aistudio.google.com/*",
         "*://grok.com/*",
         "*://*.meta.ai/*",
-        "*://notebook.google.com/notebook/*",
+        "*://copilot.microsoft.com/*",
+        "*://copilot.com/*",
         "*://www.perplexity.ai/*",
         "*://poe.com/*"
       ],
@@ -41,6 +54,7 @@
       "js": [
         "core/src/registry.js",
         "core/src/settings.js",
+        "core/src/detect.js",
         "core/src/providers/chatgpt.js",
         "core/src/providers/claude.js",
         "core/src/providers/deepseek.js",
