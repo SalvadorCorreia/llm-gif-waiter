@@ -56,7 +56,7 @@ npm run build    # package the extension into web-ext-artifacts/
 Detection problems on a site (the GIF not appearing, or not going away)
 belong to the core engine: please report them in
 [llm-wait-injector](https://github.com/SalvadorCorreia/llm-wait-injector/issues).
-See [CONTRIBUTING.md](CONTRIBUTING.md) for everything else.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for everything else.
 
 ### Continuous integration and releases
 
