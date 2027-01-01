@@ -8,15 +8,22 @@
   "engines": {
     "node": ">=20"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24",
+      "onFail": "ignore"
+    }
+  },
   "scripts": {
-    "sync-manifest": "node core/scripts/sync-manifest.mjs",
+    "sync-manifest": "node core/dev/sync-manifest.mjs",
     "lint": "eslint .",
     "lint:extension": "web-ext lint",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "vitest run",
+    "format": "prettier --write . '!core'",
+    "format:check": "prettier --check . '!core'",
+    "test": "vitest run --dir test",
     "build": "web-ext build --overwrite-dest",
-    "check": "node core/scripts/sync-manifest.mjs --check && npm run lint && npm run format:check && npm test && npm run lint:extension"
+    "check": "node core/dev/sync-manifest.mjs --check && npm run lint && npm run format:check && npm test && npm run lint:extension"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -26,5 +33,23 @@
     "prettier": "^3.10.3",
     "vitest": "^5.1.2",
     "web-ext": "^10.10.0"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "**/*",
+      "!manifest.json",
+      "!LICENSE",
+      "!icons",
+      "!icons/icon-*.png",
+      "!menu",
+      "!menu/**",
+      "!payload",
+      "!payload/**",
+      "!core",
+      "!core/LICENSE",
+      "!core/providers.json",
+      "!core/src",
+      "!core/src/**"
+    ]
   }
 }
