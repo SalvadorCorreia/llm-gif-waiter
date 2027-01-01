@@ -9,14 +9,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "sync-manifest": "node core/scripts/sync-manifest.mjs",
+    "sync-manifest": "node core/dev/sync-manifest.mjs",
     "lint": "eslint .",
     "lint:extension": "web-ext lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "build": "web-ext build --overwrite-dest",
-    "check": "node core/scripts/sync-manifest.mjs --check && npm run lint && npm run format:check && npm test && npm run lint:extension"
+    "check": "node core/dev/sync-manifest.mjs --check && npm run lint && npm run format:check && npm test && npm run lint:extension"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
