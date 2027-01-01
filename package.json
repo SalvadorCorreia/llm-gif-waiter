@@ -16,7 +16,7 @@
     }
   },
   "scripts": {
-    "sync-manifest": "node core/dev/sync-manifest.mjs",
+    "sync-manifest": "node core/dev/sync-manifest.mjs && prettier --write manifest.json",
     "lint": "eslint .",
     "lint:extension": "web-ext lint",
     "format": "prettier --write . '!core'",
@@ -47,7 +47,6 @@
       "!payload/**",
       "!core",
       "!core/LICENSE",
-      "!core/providers.json",
       "!core/src",
       "!core/src/**"
     ]

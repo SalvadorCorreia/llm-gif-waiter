@@ -22,7 +22,7 @@ engine, included as a Git submodule in `core/`.
      click "Load Temporary Add-on" and select `manifest.json`.
 
 The supported sites are listed in
-[the core's `providers.json`](https://github.com/SalvadorCorreia/llm-wait-injector/blob/main/providers.json).
+[the core's `src/providers/`](https://github.com/SalvadorCorreia/llm-wait-injector/tree/main/src/providers).
 
 ## Settings
 
