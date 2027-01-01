@@ -33,5 +33,23 @@
     "prettier": "^3.10.3",
     "vitest": "^5.1.2",
     "web-ext": "^10.10.0"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "**/*",
+      "!manifest.json",
+      "!LICENSE",
+      "!icons",
+      "!icons/icon-*.png",
+      "!menu",
+      "!menu/**",
+      "!payload",
+      "!payload/**",
+      "!core",
+      "!core/LICENSE",
+      "!core/providers.json",
+      "!core/src",
+      "!core/src/**"
+    ]
   }
 }

@@ -25,3 +25,6 @@ npm run check
 - Add or update tests in `test/` with behaviour changes to the payload.
 - If you update the `core/` submodule, run `npm run sync-manifest` and commit
   the manifest in the same commit.
+- `webExt.ignoreFiles` in `package.json` is an allow-list: only the files it
+  names with `!` are packaged. Add new runtime files outside `menu/` and
+  `payload/` there.
